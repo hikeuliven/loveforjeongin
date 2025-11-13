@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>loveforjeongin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-center:#ffb2e8;
+      --text-color: #000000;
+      --shadow: 0 4px 4px rgba(0,0,0,0.25); /* DropShadow X:0 Y:4 blur:4 color 25% */
+      --device-w: 390px; /* iPhone 13/14 width (approx) */
+      --device-h: 844px; /* height */
+    }
+
+    /* 전체 화면(기기 프레임) */
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: #f2f2f2;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    /* 실제 모바일 화면(중앙에 고정) */
+    .device {
+      width: var(--device-w);
+      height: var(--device-h);
+      background: linear-gradient(180deg, #ffffff 0%, #fff6fb 20%, #fff6fb 80%, #ffffff 100%);
+      border-radius: 30px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      isolation: isolate;
+    }
+
+    /* 전체 공통 그라데이션 / 블러 타원 (1,2 화면에 공통) */
+    .bg-oval {
+      position: absolute;
+      width: 240px; height: 600px;
+      left: 50%;
+      top: 50%;
+      background: radial-gradient(ellipse at center, rgba(255, 177, 232, 0.9) 0%, rgba(255, 177, 232, 0.6) 40%, rgba(255, 177, 232, 0.3) 70%, rgba(255, 177, 232, 0) 100%);
+      filter: blur(40px); /* layer blur */
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* 마지막 페이지의 작은 원 */
+    .bg-circle {
+      position: absolute;
+      width: 250px; height: 250px;
+      left: 50%;
+      top: 60%;
+      background: radial-gradient(ellipse at center, rgba(255, 177, 232, 0.9) 0%, rgba(255, 177, 232, 0.6) 40%, rgba(255, 177, 232, 0.3) 70%, rgba(255, 177, 232, 0) 100%);
+      filter: blur(40px); /* layer blur */
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 1;
+      opacity: 1;
+    }
+
+    /* 화면 컨텐츠 공통 스타일 */
+    .screen {
+      width: 100%;
+      height: 100%;
+      padding: 48px 28px;
+      box-sizing: border-box;
+      position: absolute;
+      top:0; left:0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 16px;
+      z-index: 2;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 텍스트 스타일 (큰/작은) */
+    .title {
+      font-size: 40px; /* 큰글씨 40 */
+      color: var(--text-color);
+      text-align: center;
+      margin-top: 80px;
+      text-shadow: var(--shadow);
+      line-height: 1.05;
+    }
+
+    .subtitle {
+      font-size: 14px; /* 작은글씨 14 */
+      color: var(--text-color);
+      text-shadow: var(--shadow);
+    }
+
+    /* 버튼 공통 */
+    .btn {
+      appearance: none;
+      -webkit-appearance:none;
+      border: none;
+      border-radius: 30px; /* corner radius */
+      padding: 12px 28px;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    /* 첫 화면 버튼: 흰색 */
+    .btn-white {
+      background: #ffffff;
+      color: #000;
+      margin-top: 10px;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    #screen2 {
+      display: flex;
+      justify-content: center; /* 수평 중앙 */
+      align-items: center;     /* 수직 중앙 */
+      height: 100vh;
+    }
+
+    /* 로그인 박스 스타일 (두번째 화면) */
+    .card {
+      width: calc(100% - 56px);
+      max-width: 320px;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+      display:flex;
+      flex-direction: column;
+      gap: 15px;
+      padding: 30px;
+      border-radius: 15px;
+      align-items:center;
+    }
+
+    .input {
+      width: 82%;
+      box-sizing: border-box;
+      padding: 12px 16px;
+      border-radius: 30px; /* corner radius 30 */
+      border: 1px solid rgba(0,0,0,0.36); /* stroke 000000 36% */
+      font-size: 14px;
+      outline: none;
+    }
+
+    .btn-pink {
+      background: #FFBCEB; /* fill FFBCEB */
+      color: #000;
+      border-radius: 30px;
+      padding: 10px 18px;
+      width: 120px;
+      text-align:center;
+      box-shadow: var(--shadow);
+    }
+
+    #screen3 {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .reason-group {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start; /* 위쪽 배치 */
+      height: 100%;
+      gap: 3px;
+    }
+
+    /* main box (마지막에 이유 보여주는 곳) */
+    .reason-box {
+      width:100%;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:12px;
+      margin-top: 60px;
+    }
+
+    #reasonText {
+      position: absolute; /* 위치를 원 기준으로 조정하려면 필수 */
+      top: 60%;           /* bg-circle이 top:60%니까 그에 맞춰 중앙 근처로 */
+      left: 50%;
+      transform: translate(-50%, -50%); /* 진짜 정중앙 정렬 */
+      font-size: 22px;    /* 글씨 크기 키우기 */
+      font-family: 'Inter', 'Pretendard', sans-serif; /* 폰트 통일 */
+      color: #000;
+      text-align: center;
+      line-height: 1.6;
+      font-weight: 400;
+      z-index: 3; /* 그라데이션보다 위로 오게 */
+      max-width: 300px;   /* 줄바꿈 자연스럽게 */
+      word-break: keep-all;
+    }
+
+    #reasonNumberInput {
+      width: 50px;              /* 너비 키우기 (원하는 값으로 조정 가능) */
+      padding: 12px 16px;        /* 내부 여백 */
+      border: none;              /* 기본 테두리 제거 */
+      border-radius: 12px;       /* 둥글게 */
+      font-size: 20px;           /* 글자 크기 키우기 */
+      font-family: 'Pretendard', sans-serif; /* 기존 폰트랑 통일 */
+      text-align: center;        /* 중앙 정렬 */
+      outline: none;             /* 클릭 시 파란 테두리 제거 */
+      background: rgba(255, 255, 255, 0.7); /* 살짝 투명한 배경 */
+      color: #333;               /* 글자 색 */
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* 부드러운 그림자 */
+      transition: 0.3s;
+    }
+
+    #reasonImgBtn {
+      border: none;
+      outline: none;
+      background: transparent;
+      padding: 0;
+    }
+
+    #reasonImgBtn img {
+      display: block; /* 이미지 주위 여백 제거 */
+    }
+
+    /* 보이는/안보이는 토글 */
+    .hidden { display: none !important; }
+
+    .title-wrapper {
+      display: flex;
+      justify-content: center;  /* 가로 중앙 */
+      align-items: center;      /* 세로 중앙 */
+      flex-direction: column;
+      text-align: center;       /* 텍스트 중앙 정렬 */
+    }
+
+    .title {
+      line-height: 2;         /* 줄 간격 조절 */
+      font-size: 40px;          /* 폰트 크기는 예시 */
+      font-weight: bold;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.25);
+    }
+
+    /* 간단한 전환 */
+    .fade-in {
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    .back-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: none;
+      border: none;
+      font-size: 28px;
+      color: #333;
+      cursor: pointer;
+      z-index: 10;
+      transition: transform 0.2s;
+    }
+
+    .back-btn:hover {
+      transform: scale(1.1);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    .shake {
+      animation: shake 0.4s ease;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(1); }
+      30% { transform: scale(1.3); }
+      60% { transform: scale(0.9); }
+      100% { transform: scale(1); }
+    }
+
+    .pop {
+      animation: pop 0.4s ease;
+    }
+
+    /* 이미지에 pop 클래스 붙이면 실행되게 */
+    #reasonImgBtn img.pop {
+      animation: pop 0.38s cubic-bezier(.2,.8,.2,1);
+      transform-origin: center center;
+      will-change: transform;
+    }
+
+    /* (선택) 이미지가 살짝 부드럽게 돌아가게 기본 transition 추가 */
+    #reasonImgBtn img {
+      display: block;
+      transition: transform 120ms ease;
+    }
+
+    /* 반응형(데스크탑에서 크게 보이게) */
+    @media (min-width:900px){
+      .device { transform: scale(1.05); }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="device" id="device">
+    <!-- 배경 -->
+    <div class="bg-oval" id="bgOval"></div>
+    <div class="bg-circle hidden" id="bgCircle"></div>
+
+    <!-- 1. 인트로 -->
+    <section class="screen" id="screen1">
+      <div style="height:40px"></div>
+      <div class="title-wrapper">
+        <div class="title">정이니를<br><img src="heart1.png" alt="heart1" style="width:90px; vertical-align:middle;"><br>하는<br>50가지 이유</div>
+      <button class="btn btn-white" id="toLoginBtn">로그인</button>
+      </div>
+    </section>
+
+    <!-- 2. 로그인 -->
+    <section class="screen hidden" id="screen2">
+      <div class="card fade-in" id="loginCard">
+        <div style="font-size:22px; text-shadow: var(--shadow);"><img src="lock.png" alt="lock" style="width:30px; vertical-align:middle;"></div>
+        <input class="input" id="username" placeholder="아이디" />
+        <input class="input" id="password" type="password" placeholder="비밀번호" />
+        <button class="btn btn-pink" id="loginBtn">ㄱㄱ</button>
+        <div id="loginMsg"></div>
+      </div>
+    </section>
+
+    <section class="screen hidden" id="screen3" style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:100vh;">
+      <button id="backBtn" class="back-btn">←</button>
+      <div class="reason-group">
+        <div id="reasonTitle" class="title" style="display:flex; align-items:center; justify-content:center; gap:6px; margin-bottom:12px;">
+          <input id="reasonNumberInput" type="number" min="1" max="100" placeholder="" />
+          <span>번째 이유!!</span>
+        </div>
+
+        <button id="reasonImgBtn">
+          <img src="heart2.png" alt="heart2" style="width:52px; vertical-align:middle;"/>
+        </button>
+      </div>
+      <div id="reasonText"></div>
+
+    </section>
+  </div>
+
+  <script>
+    // ===== 화면 엘리먼트 =====
+    const screen1 = document.getElementById('screen1');
+    const screen2 = document.getElementById('screen2');
+    const screen3 = document.getElementById('screen3');
+    const bgOval = document.getElementById('bgOval');
+    const bgCircle = document.getElementById('bgCircle');
+
+    // ===== 버튼 & 입력 =====
+    const toLoginBtn = document.getElementById('toLoginBtn');
+    const loginBtn = document.getElementById('loginBtn');
+
+    const loginMsg = document.getElementById('loginMsg');
+
+    const reasonInput = document.getElementById('reasonNumberInput');
+    const reasonBtn = document.getElementById('reasonImgBtn');
+    const reasonText = document.getElementById('reasonText');
+    const reasonTitle = document.getElementById('reasonTitle');
+
+    // ===== 배경 초기 =====
+    bgOval.style.display = 'block';
+    bgCircle.style.display = 'none';
+
+    // ===== 페이지 전환 =====
+    toLoginBtn.addEventListener('click', () => {
+      toLoginBtn.classList.add('pop');
+      setTimeout(() => {
+        screen1.classList.add('hidden');
+        screen2.classList.remove('hidden');
+        bgOval.style.display = 'block';
+        bgCircle.style.display = 'none';
+
+        toLoginBtn.classList.remove('pop');
+      }, 450);
+    });
+
+    loginBtn.addEventListener('click', () => {
+      const id = document.getElementById('username').value.trim();
+      const pw = document.getElementById('password').value.trim();
+
+      if (id === 'jeongin' && pw === '0813') {
+        loginBtn.classList.add('pop');
+        setTimeout(() => {
+          screen2.classList.add('hidden');
+          screen3.classList.remove('hidden');
+          bgOval.style.display = 'none';
+          bgCircle.classList.remove('hidden');
+          bgCircle.style.display = 'block';
+          bgCircle.style.opacity = "1"; 
+          loginBtn.classList.remove('pop');
+        }, 450);
+      } else {
+        loginBtn.classList.add('shake');
+        setTimeout(() => loginBtn.classList.remove('shake'), 400);
+      }
+    });
+
+    // ===== 이유 데이터 =====
+    const reasons = [
+      "대화하면 시간 가는 줄도 모르게 재미있음",
+      "공유하는 기억이 엄청 많아서 할 얘기도 많음",
+      "공부 열심히 하고 자율 실습도 열심히 함.. 배울 점이 많다",
+      "내 말에 엄청 잘 웃어 줌 ㅎ",
+      "생각보다 눈물 많아서 커여움.. 울리고 싶어짐",
+      "가끔 언닝이라고 해 줌",
+      "생일은 까먹었지만 대신 축하 492318번 해 줌",
+      "삐진 거 귀신같이 눈치챔 ㄷㄷ (내가 티를 많이 냈나? ㅎㅎ)", 
+      "걍 얼굴이 너무 예쁨", 
+      "사투리 안 쓴다고 하면서 못 숨김",
+      "밈을 잘 알아서 내가 따로 공부할 필요가 X",
+      "블로그 열심히 써 줘서 힘들 때 읽으면 완전 풀로 충전됨",
+      "자꾸 나한테 예쁘다고 해 줌 //", "나한테 자도 되냐고 물어보고 잠",
+      "꼭 한 번씩 튕기는데 결국 다 해 줌", "손이 예뻐서 섹시함.. //",
+      "옷 입는 스타일이 완전 내 취향임", 
+      "있었던 일 쫑알쫑알 얘기해 줄 때 참새 같고 커여움",
+      "잠 많은데 밤새워서 공부하는 거 보면 안쓰럽지만 또 눈 비비면서 할 거 상상하면 너무 ㄱㅇㅇ",
+      "좋아하는 음식이 정해져 있음 취향 한결같아서 귀여움",
+      "안 그럴 것 같은데 만나면 엄청 떨고 눈 못 마주침",
+      "네일 취향도 나랑 겹침 ㅎㅎ", "사진 찍을 때 입꼬리가 넘 예쁨",
+      "맨날 인형 두고 음식 사진 찍는 꾸준함이 귀여움",
+      "책 많이 읽고 좋아하는 것 같아서 굉장히 지적인 여자 이미지가 있음",
+      "듀가나디 씀 근데 너무 닮아서 웃기고 귀여움",
+      "안 주는데도 꾸준히 셀카 달라고 함", "피드백이 빠름 예를 들면 안녕히 주무세요 하지 말랬더니 진짜 안 함",
+      "초보 유튜버 감성 브이로그 볼 때마다 웃기고 기특함", "나를 연상으로 안 보는 유일한 연하임",
+      "웃음 코드가 넘 잘 맞음", "옛날에 말했던 사소한 것들도 다 기억하는 것 같음 ㄷㄷ",
+      "가지런한 앞머리가 잘 어울림 //", "잭슨이를 엄청 예뻐해 줌",
+      "엔시티 위시 좋아할 것 같은 이미지인데 알고 보면 아님",
+      "엄청 낭만 있는 사람 같다는 생각이 들 때가 있음",
+      "나 놀리면서 행복해함 이건 진짜 사랑",
+      "가끔 쓸데없는 질투를 함 너무 어이없고 웃긴데 귀여움",
+      "리락쿠마 좋아함 리락쿠마 옷 입고 잠옷도 입고 컵도 씀",
+      "나를 위해서 예쁜 편지지를 찾겠다고 함 //",
+      "나랑 만나는 거를 엄청 떨려하고 뭐 입을지 고민함",
+      "자꾸 짜증 나게 하지 말라고 함 ㅎㅎ 커엽",
+      "안 그럴 것 같았는데 인스타 염탐도 했었음 반전 매력",
+      "엄청 수동적인데 가끔씩 되게 능동적임", "엄청 회피형인데 가끔씩 되게 돌진함",
+      "나보고 성가신 여자 아이 타입 하라고 함 정병 다 감수하겠다는 소리로 들림",
+      "나한테 자꾸 친구 없다고 어필함 평생 그랬으면 좋겠음", "데이트 코스 열심히 짜 줌 심지어 나한테 어울리는 카페가 있다고 함 //",
+      "뜨개질을 함 너무 여자 취미라서 마음 따뜻해짐 사귐직함", "그냥 정인이라서... ㅎㅎ"
+    ];
+
+    // ===== 이유 표시 =====
+    reasonBtn.addEventListener('click', () => {
+      const raw = reasonInput.value;
+      const num = Number(raw);              // parseInt 대신 Number (좀 더 명확)
+      const idx = num - 1;                  // 배열은 0-based
+      const backBtn = document.getElementById('backBtn');
+
+      // 하트 팝 애니메이션 (이미지에 클래스 붙여 재실행 안전 처리)
+      const img = reasonBtn.querySelector('img');
+      if (img) {
+        img.classList.remove('pop');
+        void img.offsetWidth; // reflow to retrigger
+        img.classList.add('pop');
+        setTimeout(() => img.classList.remove('pop'), 420);
+      }
+
+      // 디버그 로그 — 콘솔 열어서 값 확인해봐
+      console.log('reason click -> raw:', raw, 'num:', num, 'idx:', idx, 'reasons.length:', reasons.length);
+
+      // 범위 검사
+      if (!Number.isInteger(num) || num < 1 || idx < 0 || idx >= reasons.length) {
+        // 잘못된 입력 처리
+        console.warn('입력오류: 올바른 숫자를 입력하세요 (1 ~ ' + reasons.length + ')');
+        reasonText.textContent = '';          // 기존 텍스트 지우기
+        backBtn.classList.add('hidden');
+        return;
+      }
+
+      // 정상 처리: 입력 숨기고 제목 업데이트, 이유 타이핑
+      reasonInput.classList.add('hidden');
+      const span = reasonTitle.querySelector('span');
+      if (span) span.textContent = `${num}번째 이유!!`;
+
+      // 안전하게 이유 가져오기 (혹시 undefined면 경고 메시지)
+      const reasonStr = reasons[idx];
+      if (typeof reasonStr !== 'string') {
+        console.error('reason undefined at index', idx);
+        reasonText.textContent = '아직 이유가 없어요...';
+      } else {
+        typeText(reasonText, reasonStr, 40);
+      }
+
+      backBtn.classList.remove('hidden');
+    });
+
+    // ===== 초기 상태 =====
+    const backBtn = document.getElementById('backBtn');
+    backBtn.classList.add('hidden');
+
+    backBtn.addEventListener('click', () => {
+      // 이유 텍스트 지우고, 입력 부분 다시 보이게
+      reasonText.textContent = '';
+      reasonInput.value = '';
+      reasonInput.classList.remove('hidden'); // 다시 입력창 표시
+      reasonBtn.classList.remove('hidden');   // 하트 버튼 다시 표시
+      
+      const span = reasonTitle.querySelector('span');
+      if (span) span.textContent = '번째 이유!!';
+      backBtn.classList.add('hidden');
+    });
+
+    function typeText(element, text, speed = 40) {
+      element.textContent = ""; // 기존 텍스트 지우기
+      let i = 0;
+      const typing = setInterval(() => {
+        element.textContent += text[i];
+        i++;
+        if (i >= text.length) clearInterval(typing);
+      }, speed);
+    }
+  </script>
+</body>
+
+</html>
